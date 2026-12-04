@@ -28,7 +28,7 @@ export default function Landing({ state, onFile }) {
             <p className="drop-title">{STAGE[state.stage] || 'Procesando'}…</p>
             <div className="meter big"><span style={{ width: Math.round((state.p || 0) * 100) + '%' }} /></div>
           </> : <>
-            <p className="drop-title">Arrastra aquí tu <code>Timeline.json</code></p>
+            <p className="drop-title"><span className="only-desktop">Arrastra aquí tu </span><span className="only-phone">Elige tu </span><code>Timeline.json</code></p>
             <button className="pill primary" onClick={() => input.current?.click()}>Elegir archivo</button>
             <input ref={input} type="file" accept=".json,application/json" hidden onChange={(e) => pick(e.target.files?.[0])} />
           </>}
@@ -36,7 +36,7 @@ export default function Landing({ state, onFile }) {
         {state.outdated && <p className="landing-error" role="status">ATLAS mejoró cómo clasifica tus viajes. Vuelve a cargar tu archivo para ver los cambios.</p>}
         {state.phase === 'error' && <p className="landing-error" role="alert">{ERRORS[state.code] || ERRORS.interno}{state.code === 'interno' && state.detail && <small> ({state.detail})</small>}</p>}
 
-        <p className="privacy"><strong>Tu archivo no sale de tu computadora.</strong> Todo se procesa en este navegador; no hay servidor ni cuentas. Puedes borrar tus datos cuando quieras.</p>
+        <p className="privacy"><strong>Tu archivo no sale de tu dispositivo.</strong> Todo se procesa en este navegador; no hay servidor ni cuentas. Puedes borrar tus datos cuando quieras.</p>
 
         <details className="howto" open>
           <summary>Cómo exportar tu cronología desde el teléfono</summary>
@@ -46,12 +46,12 @@ export default function Landing({ state, onFile }) {
               <li>Entra a <b>Tu cronología</b> <i>(Your Timeline)</i>.</li>
               <li>Toca <b>⋯</b> y luego <b>Configuración de ubicación y privacidad</b> <i>(Location &amp; privacy settings)</i>.</li>
               <li>Toca <b>Exportar datos de Cronología</b> <i>(Export Timeline data)</i> y guárdalo en <b>Archivos</b> <i>(Files)</i>.</li>
-              <li>Pásalo a tu computadora (AirDrop o iCloud Drive) y arrástralo aquí.</li></ol></div>
+              <li>Elígelo aquí desde Archivos, o pásalo a tu computadora (AirDrop o iCloud Drive) y arrástralo.</li></ol></div>
             <div><h3>Android</h3><ol>
               <li>Abre <b>Ajustes</b> <i>(Settings)</i> → <b>Ubicación</b> <i>(Location)</i>.</li>
               <li>Entra a <b>Servicios de ubicación</b> <i>(Location services)</i> → <b>Cronología</b> <i>(Timeline)</i>.</li>
               <li>Toca <b>Exportar datos de Cronología</b> <i>(Export Timeline data)</i> y guarda el archivo.</li>
-              <li>Pásalo a tu computadora y arrástralo aquí.</li></ol></div>
+              <li>Elígelo aquí desde el teléfono, o pásalo a tu computadora y arrástralo.</li></ol></div>
           </div>
           <div className="note" role="note">
             <p><strong>Importante:</strong> Google solo guarda tus recorridos si tienes activada la cronología. Si no la tenías activada, no hay historial que exportar; activa la cronología con estos pasos para empezar a capturar tus rutas y vuelve en unas semanas.</p>

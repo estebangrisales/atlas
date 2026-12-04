@@ -176,6 +176,8 @@ function Atlas({ D, onReset }) {
   const [layers, setLayers] = useState({ fog: true, routes: true, od: false, onlyRoutes: false })
   const [sel, setSel] = useState(null)
   const narrow = () => window.matchMedia('(max-width: 900px)').matches
+  // En teléfono los paneles son hojas inferiores: solo una abierta a la vez y se cierran al reproducir
+  const phone = () => window.matchMedia('(max-width: 700px)').matches
   const [showStats, setShowStats] = useState(() => !narrow())
   const [showFilters, setShowFilters] = useState(() => !narrow())
   const [tab, setTab] = useState('resumen')
@@ -308,7 +310,7 @@ function Atlas({ D, onReset }) {
         stepKey={rp ? rpIndex : null} onDrawn={onDrawn}
         selectedCell={sel?.kind === 'cell' ? sel.id : null}
         onSelectCell={(id) => setSel(id == null ? null : { kind: 'cell', id })} />
-      <button className="icon-btn filters-toggle" onClick={() => setShowFilters(!showFilters)}
+      <button className="icon-btn filters-toggle" onClick={() => { setShowFilters(!showFilters); if (phone()) setShowStats(false) }}
         aria-label={showFilters ? 'Ocultar filtros' : 'Mostrar filtros'} aria-expanded={showFilters}>{Icon.filters}</button>
 
       {showFilters && <aside className="panel left" aria-label="Filtros y capas">
@@ -380,7 +382,7 @@ function Atlas({ D, onReset }) {
       </aside>}
 
       {!rp && <div className="dock-launch">
-        <button className="pill primary" onClick={() => { setRp({ mode: 'rutas', gran: 'dia', speed: 12, index: 0, playing: true }) }}>Reproducir la exploración</button>
+        <button className="pill primary" onClick={() => { if (phone()) { setShowFilters(false); setShowStats(false) } setRp({ mode: 'rutas', gran: 'dia', speed: 12, index: 0, playing: true }) }}>Reproducir la exploración</button>
       </div>}
       {notes.length > 0 && <MedalToast notes={notes} />}
       <Suspense fallback={null}>
@@ -388,7 +390,7 @@ function Atlas({ D, onReset }) {
         stats={{ ...R, newThisStep: replayHl?.count || 0 }} />}
       </Suspense>
 
-      <button className="icon-btn stats-toggle" onClick={() => setShowStats(!showStats)}
+      <button className="icon-btn stats-toggle" onClick={() => { setShowStats(!showStats); if (phone()) setShowFilters(false) }}
         aria-label={showStats ? 'Ocultar estadísticas' : 'Mostrar estadísticas'} aria-expanded={showStats}>{Icon.panel}</button>
 
       {showStats && <aside className="panel right" aria-label="Estadísticas del periodo">

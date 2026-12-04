@@ -118,7 +118,7 @@ function addOverlay(map, D, T, cellsData) {
     'line-color': ['get', 'color'], 'line-width': 1.2, 'line-opacity': 0.7, 'line-dasharray': [1, 3],
     'line-opacity-transition': { duration: 250 } } }, before)
   // Halo neón: solo las rutas del paso actual de la reproducción
-  map.addLayer({ id: 'routes-glow', type: 'line', source: 'routes', filter: ['==', 1, 0],
+  map.addLayer({ id: 'routes-glow', type: 'line', source: 'routes', filter: ['==', ['get', 's'], -1],
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['get', 'neon'], 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 6, 15, 14],
       'line-blur': ['interpolate', ['linear'], ['zoom'], 10, 4, 15, 9], 'line-opacity': 0.8 } }, before)
@@ -153,7 +153,10 @@ export default function MapView({ D, R, f, routeTrips, viewTo, layers, theme, on
     })
     mapRef.current = map
     if (import.meta.env.DEV) window.__atlasMap = map
-    map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right')
+    // En teléfono el crédito del mapa va abajo a la izquierda y empieza plegado (solo el botón ⓘ)
+    const phone = window.matchMedia('(max-width: 700px)').matches
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), phone ? 'bottom-left' : 'bottom-right')
+    if (phone) map.once('load', () => ref.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'))
     map.addControl(new OrbitControl(), 'bottom-right')
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right')
     map.on('styleimagemissing', (e) => map.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) }))
